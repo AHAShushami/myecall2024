@@ -1,0 +1,237 @@
+{
+  "total_calls": 8899,
+  "geocoded_calls": 8786,
+  "median_response_time": 21.0,
+  "kpi_rate": 23.168235775685634,
+  "white_tags": 157,
+  "monthly_trends": [
+    {
+      "month": "January",
+      "count": 744
+    },
+    {
+      "month": "February",
+      "count": 698
+    },
+    {
+      "month": "April",
+      "count": 809
+    },
+    {
+      "month": "May",
+      "count": 748
+    },
+    {
+      "month": "June",
+      "count": 760
+    },
+    {
+      "month": "July",
+      "count": 752
+    },
+    {
+      "month": "August",
+      "count": 717
+    },
+    {
+      "month": "September",
+      "count": 730
+    },
+    {
+      "month": "October",
+      "count": 747
+    },
+    {
+      "month": "November",
+      "count": 682
+    },
+    {
+      "month": "December",
+      "count": 753
+    }
+  ],
+  "district_trends": [
+    {
+      "district": "B-BALING",
+      "count": 503
+    },
+    {
+      "district": "BB-BANDAR BAHARU",
+      "count": 140
+    },
+    {
+      "district": "KLM-KULIM",
+      "count": 1490
+    },
+    {
+      "district": "KM-KUALA MUDA",
+      "count": 2561
+    },
+    {
+      "district": "KP-KUBANG PASU",
+      "count": 773
+    },
+    {
+      "district": "KS-KOTA SETAR",
+      "count": 1748
+    },
+    {
+      "district": "L-LANGKAWI",
+      "count": 470
+    },
+    {
+      "district": "P-PENDANG",
+      "count": 318
+    },
+    {
+      "district": "PENANG",
+      "count": 76
+    },
+    {
+      "district": "PERAK",
+      "count": 13
+    },
+    {
+      "district": "PERLIS",
+      "count": 5
+    },
+    {
+      "district": "PT-PADANG TERAP",
+      "count": 151
+    },
+    {
+      "district": "SIK-SIK",
+      "count": 213
+    },
+    {
+      "district": "UNKNOWN",
+      "count": 26
+    },
+    {
+      "district": "YAN-YAN",
+      "count": 412
+    }
+  ],
+  "triage_trends": [
+    {
+      "triage": "GREEN",
+      "count": 868
+    },
+    {
+      "triage": "OTHERS",
+      "count": 170
+    },
+    {
+      "triage": "RED",
+      "count": 532
+    },
+    {
+      "triage": "UNKNOWN",
+      "count": 3196
+    },
+    {
+      "triage": "YELLOW",
+      "count": 4133
+    }
+  ],
+  "district_kpi": [
+    {
+      "district": "B-BALING",
+      "kpi_rate": 31.914893617021278
+    },
+    {
+      "district": "BB-BANDAR BAHARU",
+      "kpi_rate": 0.0
+    },
+    {
+      "district": "KLM-KULIM",
+      "kpi_rate": 19.406150583244962
+    },
+    {
+      "district": "KM-KUALA MUDA",
+      "kpi_rate": 22.9957805907173
+    },
+    {
+      "district": "KP-KUBANG PASU",
+      "kpi_rate": 16.913946587537094
+    },
+    {
+      "district": "KS-KOTA SETAR",
+      "kpi_rate": 23.499142367066895
+    },
+    {
+      "district": "L-LANGKAWI",
+      "kpi_rate": 31.69642857142857
+    },
+    {
+      "district": "P-PENDANG",
+      "kpi_rate": 25.0
+    },
+    {
+      "district": "PENANG",
+      "kpi_rate": 0.0
+    },
+    {
+      "district": "PT-PADANG TERAP",
+      "kpi_rate": 32.25806451612903
+    },
+    {
+      "district": "SIK-SIK",
+      "kpi_rate": 22.727272727272727
+    },
+    {
+      "district": "UNKNOWN",
+      "kpi_rate": 100.0
+    },
+    {
+      "district": "YAN-YAN",
+      "kpi_rate": 28.35820895522388
+    }
+  ],
+  "district_doa": [
+    {
+      "district": "B-BALING",
+      "doa_count": 16
+    },
+    {
+      "district": "BB-BANDAR BAHARU",
+      "doa_count": 3
+    },
+    {
+      "district": "KLM-KULIM",
+      "doa_count": 17
+    },
+    {
+      "district": "KM-KUALA MUDA",
+      "doa_count": 37
+    },
+    {
+      "district": "KP-KUBANG PASU",
+      "doa_count": 15
+    },
+    {
+      "district": "KS-KOTA SETAR",
+      "doa_count": 40
+    },
+    {
+      "district": "L-LANGKAWI",
+      "doa_count": 8
+    },
+    {
+      "district": "P-PENDANG",
+      "doa_count": 8
+    },
+    {
+      "district": "PT-PADANG TERAP",
+      "doa_count": 5
+    },
+    {
+      "district": "SIK-SIK",
+      "doa_count": 2
+    },
+    {
+      "district": "YAN-YAN",
+      "doa_count": 6
+    }
+  ]
+}

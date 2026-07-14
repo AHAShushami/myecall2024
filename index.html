@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyECalls HSB 2024 Spatial Analysis Dashboard</title>
+    
+    <!-- Google Fonts: Inter and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Dashboard Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div>
+                    <h1 class="main-title">🚑 MyECalls HSB 2024 Spatial Analysis</h1>
+                    <p class="sub-title">Event Location Risk Demarcation — Patient Outcomes × Spatial Hotspot Analysis</p>
+                </div>
+                <div class="geocoding-badge" id="geocoding-progress">
+                    <span class="pulse-dot"></span>
+                    Geocoding: 0% Resolved
+                </div>
+            </header>
+
+            <!-- Top Filters Panel -->
+            <section class="top-filters card" id="top-filters">
+                <div class="filter-group">
+                    <label for="month-filter">Month</label>
+                    <select id="month-filter" class="form-control">
+                        <option value="ALL">All Year</option>
+                        <option value="January">January</option>
+                        <option value="February">February</option>
+                        <option value="March">March</option>
+                        <option value="April">April</option>
+                        <option value="May">May</option>
+                        <option value="June">June</option>
+                        <option value="July">July</option>
+                        <option value="August">August</option>
+                        <option value="September">September</option>
+                        <option value="October">October</option>
+                        <option value="November">November</option>
+                        <option value="December">December</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="district-filter">District</label>
+                    <select id="district-filter" class="form-control">
+                        <option value="ALL">All Districts</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="triage-filter">Triage Level</label>
+                    <select id="triage-filter" class="form-control">
+                        <option value="ALL">All Triage Levels</option>
+                        <option value="RED">RED (Critical)</option>
+                        <option value="YELLOW">YELLOW (Urgent)</option>
+                        <option value="GREEN">GREEN (Non-Urgent)</option>
+                        <option value="OTHERS">OTHERS</option>
+                        <option value="UNKNOWN">UNKNOWN</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="outcome-filter">Case Outcome</label>
+                    <select id="outcome-filter" class="form-control">
+                        <option value="ALL">All Outcomes</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Data View Tabs -->
+            <section class="view-tabs" id="view-tabs">
+                <button class="view-tab active" data-view="mva">🚗 Motor Vehicle Accidents (MVA)</button>
+                <button class="view-tab" data-view="other">🏥 All Other Emergencies</button>
+                <button class="view-tab" data-view="all">📊 All Emergencies</button>
+                <button class="view-tab" data-view="non-emergency">🚫 Non-Emergencies & IFC</button>
+                <button class="view-tab" data-view="total">🌐 Total Calls (48k)</button>
+            </section>
+
+            <!-- KPI Row -->
+            <section class="kpi-grid">
+                <div class="kpi-card" id="kpi-total">
+                    <div class="kpi-value value-blue">0</div>
+                    <div class="kpi-label">Total Cases</div>
+                </div>
+                <div class="kpi-card" id="kpi-response">
+                    <div class="kpi-value value-red">0.0m</div>
+                    <div class="kpi-label">Median Response Time</div>
+                </div>
+                <div class="kpi-card" id="kpi-compliance">
+                    <div class="kpi-value value-green">0.0%</div>
+                    <div class="kpi-label">KPI Compliance (&le; 15 mins)</div>
+                </div>
+                <div class="kpi-card" id="kpi-doa">
+                    <div class="kpi-value value-slate">0</div>
+                    <div class="kpi-label">White Tag (DOA)</div>
+                </div>
+                <div class="kpi-card" id="kpi-red">
+                    <div class="kpi-value value-red">0</div>
+                    <div class="kpi-label">RED Triage</div>
+                </div>
+                <div class="kpi-card" id="kpi-trauma">
+                    <div class="kpi-value value-blue">0</div>
+                    <div class="kpi-label">Trauma Cases</div>
+                </div>
+            </section>
+
+            <!-- Descriptive Statistics Section -->
+            <section class="descriptive-section">
+                <!-- Summary Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📋 Descriptive Summary</h3>
+                    </div>
+                    <div class="apa-caption">
+                        <strong>Table 1</strong><br>
+                        <em>Descriptive Statistics of Emergency Calls by Categories and Outcomes</em>
+                    </div>
+                    <div class="desc-grid">
+                        <div class="desc-table-wrap">
+                            <h4>By Case Category</h4>
+                            <table class="desc-table" id="desc-case-cat"></table>
+                        </div>
+                        <div class="desc-table-wrap">
+                            <h4>By Patient Category</h4>
+                            <table class="desc-table" id="desc-patient-cat"></table>
+                        </div>
+                        <div class="desc-table-wrap">
+                            <h4>By Triage Level</h4>
+                            <table class="desc-table" id="desc-triage"></table>
+                        </div>
+                    </div>
+                    <div class="desc-outcome-wrap">
+                        <h4>By Outcome</h4>
+                        <table class="desc-table" id="desc-outcome"></table>
+                    </div>
+                </div>
+
+                <!-- Cross-Tabulation & Interactive Chart side by side -->
+                <div class="analytics-row">
+                    <div class="card analytics-card">
+                        <div class="card-header">
+                            <h3>🔀 Cross-Tabulation</h3>
+                            <select id="crosstab-selector" class="inline-select">
+                                <option value="triage_district">Triage × District</option>
+                                <option value="triage_outcome">Triage × Outcome</option>
+                                <option value="triage_category">Triage × Case Category</option>
+                                <option value="district_outcome">District × Outcome</option>
+                            </select>
+                        </div>
+                        <div class="apa-caption" style="padding-top: 15px; padding-left: 24px;">
+                            <strong>Table 2</strong><br>
+                            <em>Cross-tabulation Analysis of Emergency Call Variables</em>
+                        </div>
+                        <div class="table-container" id="crosstab-container">
+                            <table id="crosstab-table"></table>
+                        </div>
+                    </div>
+                    <div class="card analytics-card">
+                        <div class="card-header">
+                            <h3>📊 Interactive Analysis</h3>
+                            <select id="analysis-chart-selector" class="inline-select">
+                                <option value="epi_week">Trends by Epidemiology Week</option>
+                                <option value="hour">Calls by Hour of Day</option>
+                                <option value="dow">Calls by Day of Week</option>
+                                <option value="rt_hist">Response Time Distribution</option>
+                                <option value="triage_month">Triage by Month (Stacked)</option>
+                                <option value="cat_district">Case Category by District</option>
+                            </select>
+                        </div>
+                        <div class="apa-caption" style="padding-top: 15px; padding-left: 24px;">
+                            <strong>Figure 1</strong><br>
+                            <em>Selected Interactive Analytics Chart</em>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="analysis-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map & Hotspot Table Section -->
+            <section class="spatial-section">
+                <div class="card hotspots-card">
+                    <div class="card-header">
+                        <h3>🔥 Spatial Analysis Findings</h3>
+                        <select id="spatial-table-selector" class="styled-select" style="margin-top: 10px; width: 100%;" onchange="updateSpatialTable()">
+                            <option value="locations">Top High-Risk Event Locations</option>
+                            <option value="hotspots">Statistically Significant Hotspots (Gi*)</option>
+                            <option value="junctions">Most Dangerous Junctions</option>
+                        </select>
+                    </div>
+                    <div class="apa-caption" style="padding-top: 10px; padding-left: 24px;">
+                        <strong>Table 3</strong><br>
+                        <em>High-Risk Locations and Statistical Spatial Hotspots</em>
+                    </div>
+                    <div class="table-container" id="spatial-table-container">
+                        <table id="hotspots-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Event Location</th>
+                                    <th>Calls</th>
+                                    <th>DOA</th>
+                                    <th>RED</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card map-card">
+                    <div class="card-header">
+                        <h3>📍 Spatial Analysis GIS Map Layer</h3>
+                        <div class="map-controls" id="map-layer-selector">
+                            <button class="map-btn active" data-layer="heatmap">Standard KDE Heatmap</button>
+                            <button class="map-btn" data-layer="netkde">Road Network KDE</button>
+                            <button class="map-btn" data-layer="junctions">Dangerous Junctions</button>
+                            <button class="map-btn" data-layer="autocorr">Gi* Hotspots (95% Conf.)</button>
+                        </div>
+                    </div>
+                    <div class="apa-caption" style="padding-top: 15px; padding-left: 24px;">
+                        <strong>Figure 2</strong><br>
+                        <em>Geospatial Distribution and Density Mapping of Incident Locations</em>
+                    </div>
+                    <div class="map-wrapper">
+                        <div id="map-container"></div>
+                    </div>
+                    <!-- Layer Interpretation Guide -->
+                    <div class="layer-guide" id="layer-guide">
+                        <div class="layer-guide-header">
+                            <span class="guide-icon">📖</span>
+                            <strong>How to Read This Layer</strong>
+                        </div>
+                        <div class="layer-guide-content" id="layer-guide-content">
+                            <p><strong>Kernel Density Estimation (KDE)</strong> smooths individual incident points into a continuous surface. Darker/warmer colours indicate a higher concentration of emergency calls per unit area.</p>
+                            <ul>
+                                <li><span class="guide-colour hot"></span> <strong>Red / Dark zones</strong> — High-density clusters; these are the most frequent incident areas.</li>
+                                <li><span class="guide-colour warm"></span> <strong>Orange / Yellow zones</strong> — Moderate density; secondary risk corridors.</li>
+                                <li><span class="guide-colour cool"></span> <strong>Green / Blue zones</strong> — Low density; isolated incidents.</li>
+                            </ul>
+                            <p class="guide-tip">💡 <em>Use this layer to identify broad geographic hotspots — where should ambulance pre-positioning be prioritised?</em></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Risk Demarcation Banner -->
+            <section class="risk-banner">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>⚠️ High-Risk Area Demarcation Summary</h3>
+                    </div>
+                    <div class="risk-summary" id="risk-summary">
+                        <p>Loading risk analysis...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📈 Monthly Calls Trend</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="monthly-trend-chart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>☠️ DOA (White Tag) by Event Location — Top 15</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="doa-location-chart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>🎨 Patient Triage Breakdown</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="triage-breakdown-chart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>⏱️ KPI Compliance (&le; 15 Min) by District</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="district-kpi-chart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📋 White Tag (DOA) Count by District</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="district-doa-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Leaflet Heatmap Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    
+    <!-- D3-CSV parser for loading raw CSV client-side -->
+    <script src="https://cdn.jsdelivr.net/npm/d3-dsv@3"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
