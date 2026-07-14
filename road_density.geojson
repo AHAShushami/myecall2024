@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[100.37, 6.12], [100.49, 5.64]]}, "properties": {"name": "Kuala Muda - Kota Setar Link", "density": 10.0, "collisions": 20}}]}
